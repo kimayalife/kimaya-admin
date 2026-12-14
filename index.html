@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kimaya admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2346583F'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-weight='700' font-size='40' text-anchor='middle' fill='white'%3Ek.%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF5EE;color:#2F3B2B;font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.5}
+a{color:#46583F}
+header.top{background:#46583F;color:#FAF5EE;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:20}
+header.top b{font-size:22px;letter-spacing:-.5px}
+header.top span{opacity:.8;font-size:14px}
+header.top button{background:transparent;border:1px solid #A8B5A0;color:#FAF5EE;border-radius:999px;padding:6px 14px;cursor:pointer;font-family:inherit}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 80px}
+h1{font-weight:500;font-size:28px;margin:0 0 6px;color:#46583F;letter-spacing:-.5px}
+h2{font-weight:500;font-size:20px;margin:0 0 10px;color:#46583F}
+.card{background:#fff;border:1px solid #E6DFD2;border-radius:18px;padding:20px;margin-bottom:18px}
+.muted{color:#55634F;font-size:14px}
+label{display:block;font-weight:500;margin:0 0 4px;font-size:15px}
+input[type=text],input[type=url],input[type=password],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1.5px solid #A8B5A0;border-radius:10px;font:inherit;background:#fff}
+textarea{resize:vertical}
+.row{display:grid;gap:14px;margin-bottom:14px}
+@media(min-width:700px){.row.c2{grid-template-columns:1fr 1fr}.row.c3{grid-template-columns:1fr 1fr 1fr}}
+.btn{background:#46583F;color:#FAF5EE;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:500;cursor:pointer}
+.btn.sec{background:transparent;color:#46583F;border:1.5px solid #46583F}
+.btn.warn{background:#fff;color:#9b2c2c;border:1.5px solid #d9a1a1}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{font-size:13px;color:#55634F;margin-top:3px}
+.count{float:right;font-size:13px;color:#55634F}
+.list .it{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #EEE7DA}
+.list .it:first-child{border-top:0}
+.list .t{font-weight:500}
+.layout{display:grid;gap:20px}
+@media(min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 330px}.side{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto}}
+.ck{list-style:none;margin:0;padding:0;font-size:14px}
+.ck li{padding:5px 0 5px 24px;position:relative}
+.ck li:before{position:absolute;left:0;font-weight:700}
+.ck .ok:before{content:"\2713";color:#2e7d4f}.ck .warn:before{content:"!";color:#b7791f}.ck .bad:before{content:"\2715";color:#b83232}
+.tb{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1.5px solid #A8B5A0;border-bottom:0;border-radius:10px 10px 0 0;background:#F3EFE6}
+.tb button{background:#fff;border:1px solid #D9D2C3;border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;min-width:36px}
+.tb button:hover{background:#E6EBE1}
+#ed{min-height:420px;border:1.5px solid #A8B5A0;border-radius:0 0 10px 10px;padding:16px 18px;background:#fff;outline:0;font-size:17px}
+#ed h2{font-size:26px;font-weight:500;color:#46583F;margin:22px 0 8px}
+#ed h3{font-size:21px;font-weight:500;color:#46583F;margin:18px 0 6px}
+#ed img{max-width:100%;height:auto;border-radius:10px;display:block;margin:8px 0;cursor:pointer}
+#ed img.sel{outline:3px solid #D9A79A}
+#ed table{border-collapse:collapse;width:100%}#ed td,#ed th{border:1px solid #E6DFD2;padding:6px 8px}
+#ed .video{position:relative;padding-top:56.25%;background:#000;margin:8px 0;border-radius:10px;overflow:hidden}
+#ed .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+#ed blockquote{border-left:4px solid #A8B5A0;margin:8px 0;padding-left:14px}
+#src{display:none;min-height:420px;font-family:monospace;font-size:13px;border-radius:0 0 10px 10px}
+.imgbar{display:none;gap:10px;align-items:center;flex-wrap:wrap;background:#F3DDD5;border-radius:10px;padding:8px 12px;margin:8px 0}
+.imgbar input{flex:1;min-width:200px}
+.rep{display:grid;gap:8px;margin-bottom:8px}
+@media(min-width:700px){.rep{grid-template-columns:1fr 1fr auto}.rep.faq{grid-template-columns:1fr 1.6fr auto}}
+.msg{padding:10px 14px;border-radius:10px;margin:10px 0;font-size:15px}
+.msg.err{background:#fbe9e9;color:#8a2b2b}.msg.okm{background:#e6f3ea;color:#25613c}.msg.info{background:#E6EBE1}
+.chk{display:flex;flex-wrap:wrap;gap:6px 16px}.chk label{font-weight:400;display:flex;gap:6px;align-items:center;margin:0}
+#prev{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;padding:2vh 2vw}
+#prev .box{background:#fff;border-radius:14px;height:100%;display:flex;flex-direction:column;overflow:hidden}
+#prev .bar{padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#46583F;color:#fff}
+#prev iframe{flex:1;border:0;width:100%}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div><b>kimaya.</b> <span>blog admin</span></div><button id="logout" class="hidden">Disconnect</button></header>
+<main>
+<div id="v-connect" class="hidden">
+  <h1>Connect to your website</h1>
+  <p class="muted">This tool publishes blogs straight to your website's GitHub repository. You need a GitHub access token once. It stays in this browser and is never sent anywhere except GitHub.</p>
+  <div class="card">
+    <div class="row c3"><div><label for="c-owner">GitHub user</label><input type="text" id="c-owner" value="kimayalife"></div><div><label for="c-repo">Website repository</label><input type="text" id="c-repo" value="kimaya-website"></div><div><label for="c-branch">Branch</label><input type="text" id="c-branch" value="main"></div></div>
+    <div class="row"><div><label for="c-token">Access token</label><input type="password" id="c-token" autocomplete="off" placeholder="github_pat_..."><div class="hint">A fine-grained token with <b>Contents: Read and write</b> on the website repository only.</div></div></div>
+    <label style="font-weight:400;display:flex;gap:8px;align-items:center;margin-bottom:14px"><input type="checkbox" id="c-remember"> Remember on this device (leave unticked on shared computers)</label>
+    <div class="btns"><button class="btn" id="c-go">Connect</button></div>
+    <div id="c-msg"></div>
+  </div>
+</div>
+
+<div id="v-dash" class="hidden">
+  <h1>Blogs</h1><p class="muted" id="d-sub"></p>
+  <div class="btns" style="margin:14px 0"><button class="btn" id="d-new">+ New blog</button><button class="btn sec" id="d-rebuild">Rebuild all pages</button></div>
+  <div id="d-msg"></div>
+  <div class="card list" id="d-list"></div>
+</div>
+
+<div id="v-edit" class="hidden">
+  <div class="btns" style="justify-content:space-between"><h1 id="e-h">New blog</h1><button class="btn sec" id="e-back">&larr; All blogs</button></div>
+  <div class="layout">
+   <div>
+    <div class="card"><h2>Basics</h2>
+      <div class="row"><div><label for="f-title">Title <span class="count" id="n-title"></span></label><input type="text" id="f-title" maxlength="140"><div class="hint">Write it like a question people would search. This is the page's main heading.</div></div></div>
+      <div class="row c2"><div><label for="f-slug">Web address</label><input type="text" id="f-slug"><div class="hint" id="h-slug"></div></div>
+      <div><label for="f-keyword">Focus keyword (optional)</label><input type="text" id="f-keyword" placeholder="e.g. first therapy session"></div></div>
+      <div class="row"><div><label for="f-summary">Summary for Google <span class="count" id="n-summary"></span></label><textarea id="f-summary" rows="3" maxlength="300"></textarea><div class="hint">120 to 160 characters. This is what people read in search results.</div></div></div>
+      <div class="row c3"><div><label for="f-category">Category</label><input type="text" id="f-category" list="cats"><datalist id="cats"></datalist></div>
+      <div><label for="f-service">Form tag in Zoho</label><select id="f-service"></select></div>
+      <div><label for="f-date">Publish date</label><input type="date" id="f-date"></div></div>
+    </div>
+    <div class="card"><h2>Who wrote it</h2>
+      <div class="row c2"><div><label for="f-author">Author name</label><input type="text" id="f-author"></div><div><label for="f-arole">Author role</label><input type="text" id="f-arole" placeholder="e.g. Clinical psychologist"></div></div>
+      <div class="row c2"><div><label for="f-rev">Reviewed by (optional)</label><input type="text" id="f-rev"></div><div><label for="f-rrole">Reviewer role</label><input type="text" id="f-rrole" placeholder="e.g. Psychiatrist"></div></div>
+    </div>
+    <div class="card"><h2>Cover image</h2>
+      <div class="row c2"><div><input type="file" id="f-cover" accept="image/*"><div class="hint">Cropped to 1200 x 630. Used at the top of the article and when the link is shared.</div></div><div><label for="f-calt">Describe the image (alt text)</label><input type="text" id="f-calt"></div></div>
+      <img id="cover-prev" alt="" style="max-width:260px;border-radius:10px;display:none">
+    </div>
+    <div class="card"><h2>Article</h2>
+      <p class="muted" style="margin-top:0">Paste your blog from Google Docs, Word or a web page. Headings, lists, links, tables and images come across. Use Heading 2 for sections. The title above is the page heading, so don't repeat it here.</p>
+      <div class="tb" id="tb">
+        <button data-c="h2" title="Section heading">H2</button><button data-c="h3" title="Sub heading">H3</button><button data-c="p" title="Normal text">Text</button>
+        <button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="link">Link</button>
+        <button data-c="ul">&bull; List</button><button data-c="ol">1. List</button><button data-c="quote">Quote</button>
+        <button data-c="image">Image</button><button data-c="video">Video</button><button data-c="clear">Clear</button><button data-c="html">&lt;/&gt; HTML</button>
+      </div>
+      <div class="imgbar" id="imgbar"><span>Image description:</span><input type="text" id="img-alt" placeholder="Describe the picture for people who can't see it"><button class="btn sec" id="img-del" style="padding:6px 14px">Remove image</button></div>
+      <div id="ed" contenteditable="true" spellcheck="true"></div>
+      <textarea id="src"></textarea>
+      <input type="file" id="img-file" accept="image/*" class="hidden">
+      <div class="hint">Videos: paste a YouTube or Vimeo link with the Video button. Upload the video to YouTube first (it is free and loads fast).</div>
+    </div>
+    <div class="card"><h2>Key takeaways</h2><textarea id="f-take" rows="4" placeholder="One point per line. 3 to 5 short points."></textarea></div>
+    <div class="card"><h2>Common questions</h2><div id="faqs"></div><button class="btn sec" id="faq-add">+ Add question</button></div>
+    <div class="card"><h2>Sources</h2><div id="srcs"></div><button class="btn sec" id="src-add">+ Add source</button><div class="hint">Links to studies or official pages that support health claims.</div></div>
+    <div class="card"><h2>Links to other pages</h2><p class="muted" style="margin-top:0">Shown under the article. Leave empty to choose automatically.</p>
+      <label>Related blogs</label><div class="chk" id="rel-posts"></div><label style="margin-top:12px">Related services</label><div class="chk" id="rel-svc"></div>
+      <label style="margin-top:12px;font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" id="f-emerg" checked> Add the emergency line (112 and Tele-MANAS 14416) to the note at the end</label>
+    </div>
+   </div>
+   <div class="side"><div class="card"><h2>SEO checklist</h2><ul class="ck" id="ck"></ul></div>
+     <div class="card"><div class="btns"><button class="btn sec" id="e-prev">Preview</button><button class="btn" id="e-pub">Publish</button></div><div id="e-msg"></div><div class="hint">Draft is saved in this browser automatically.</div></div>
+   </div>
+  </div>
+</div>
+</main>
+<div id="prev"><div class="box"><div class="bar"><span>Preview (phone width on the left, desktop on the right is just your window)</span><button class="btn sec" style="color:#fff;border-color:#fff" id="prev-x">Close</button></div><iframe id="prev-f" title="Preview"></iframe></div></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
