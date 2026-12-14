@@ -41,7 +41,7 @@
   }
 
   /* ---------- views ---------- */
-  function show(v) { ['v-connect', 'v-dash', 'v-edit'].forEach(function (x) { $(x).classList.toggle('hidden', x !== v); }); $('logout').classList.toggle('hidden', v === 'v-connect'); window.scrollTo(0, 0); }
+  function show(v) { var ab=$('actbar'); if(ab) ab.style.display = v==='v-edit' ? 'flex' : 'none'; ['v-connect', 'v-dash', 'v-edit'].forEach(function (x) { $(x).classList.toggle('hidden', x !== v); }); $('logout').classList.toggle('hidden', v === 'v-connect'); window.scrollTo(0, 0); }
   function msg(el, kind, text) { el.innerHTML = text ? '<div class="msg ' + kind + '">' + text + '</div>' : ''; }
   function esc(s) { return K.esc(s); }
   function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
