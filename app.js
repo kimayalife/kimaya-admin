@@ -118,7 +118,7 @@
 
   /* ---------- editor ---------- */
   var state = null; // editor state
-  function blank() { return { title: '', slug: '', category: '', service: 'Not sure yet', date: today(), summary: '', keyword: '', author: '', authorRole: '', reviewer: '', reviewerRole: '', seoTitle: '', cover: null, bodyHtml: '', takeaways: [], faqs: [{ q: '', a: '' }, { q: '', a: '' }, { q: '', a: '' }], sources: [], relatedPosts: [], relatedServices: [], emergency: true }; }
+  function blank() { return { title: '', slug: '', category: '', service: 'Not sure yet', date: today(), summary: '', keyword: '', author: '', authorRole: '', reviewer: '', reviewerRole: '', seoTitle: '', cover: null, bodyHtml: '', takeaways: [], faqs: [{ q: '', a: '' }, { q: '', a: '' }, { q: '', a: '' }], sources: [], relatedPosts: [], relatedServices: [], emergency: true, showOnHome: false }; }
 
   function openEditor(slug) {
     show('v-edit'); msg($('e-msg'), '', '');
@@ -141,7 +141,7 @@
     delete $('f-slug').dataset.touched; $('f-slug').disabled = !!editing; $('h-slug').textContent = editing ? 'Fixed once published, so existing links keep working.' : 'Made from the title. You can change it before publishing.';
     $('ed').innerHTML = state.bodyHtml || ''; $('src').style.display = 'none'; $('ed').style.display = 'block';
     $('f-take').value = (state.takeaways || []).join('\n');
-    $('f-emerg').checked = state.emergency !== false;
+    $('f-emerg').checked = state.emergency !== false; $('f-home').checked = !!state.showOnHome;
     $('f-calt').value = state.cover ? (state.cover.alt || '') : '';
     coverPrev();
     renderFaqs(); renderSrcs(); renderRel();
@@ -170,7 +170,7 @@
     state.author = g('f-author'); state.authorRole = g('f-arole'); state.reviewer = g('f-rev'); state.reviewerRole = g('f-rrole');
     if (!editing) state.slug = K.slugify(g('f-slug') || state.title);
     state.takeaways = $('f-take').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-    state.emergency = $('f-emerg').checked;
+    state.emergency = $('f-emerg').checked; state.showOnHome = $('f-home').checked;
     if (state.cover) state.cover.alt = g('f-calt');
     state.faqs = Array.prototype.map.call(document.querySelectorAll('[data-fq]'), function (el) { var i = el.getAttribute('data-fq'); return { q: el.value.trim(), a: document.querySelector('[data-fa="' + i + '"]').value.trim() }; });
     state.sources = Array.prototype.map.call(document.querySelectorAll('[data-st]'), function (el) { var i = el.getAttribute('data-st'); return { title: el.value.trim(), url: document.querySelector('[data-su="' + i + '"]').value.trim() }; });
@@ -194,7 +194,7 @@
     $('ck').innerHTML = items.map(function (i) { return '<li class="' + i.level + '">' + esc(i.text) + '</li>'; }).join('');
     if (!editing && !$('f-slug').dataset.touched) $('f-slug').value = K.slugify($('f-title').value);
   }
-  ['f-title', 'f-keyword', 'f-summary', 'f-category', 'f-service', 'f-date', 'f-author', 'f-arole', 'f-rev', 'f-rrole', 'f-take', 'f-calt', 'f-emerg'].forEach(function (id) { $(id).addEventListener('input', changed); $(id).addEventListener('change', changed); });
+  ['f-title', 'f-keyword', 'f-summary', 'f-category', 'f-service', 'f-date', 'f-author', 'f-arole', 'f-rev', 'f-rrole', 'f-take', 'f-calt', 'f-emerg', 'f-home'].forEach(function (id) { $(id).addEventListener('input', changed); $(id).addEventListener('change', changed); });
   $('f-slug').addEventListener('input', function () { this.dataset.touched = '1'; this.value = this.value.toLowerCase().replace(/[^a-z0-9-]+/g, '-'); changed(); });
   $('faqs').addEventListener('input', changed); $('srcs').addEventListener('input', changed); $('rel-posts').addEventListener('change', changed); $('rel-svc').addEventListener('change', changed);
   $('ed').addEventListener('input', changed); $('src').addEventListener('input', changed);

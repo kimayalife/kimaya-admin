@@ -439,10 +439,10 @@
       '<div class="disc"><p>This article is general information, not medical advice or a diagnosis, and it can\'t replace a conversation with a doctor or mental health professional.' + emerg + '</p></div>\n' +
       (rel.length ? '<h2>Keep reading</h2><div class="rel">' + rel.join('') + '</div>\n' : '') +
       '</article>\n<aside class="aside"><div class="formcard" id="talk"><h2>Request a call back</h2>' + form + '</div>\n' +
-      '<div class="mini">Prefer to talk now? <a href="tel:+918951247561">Call +91 89512 47561</a><a href="' + c.waUrl + '" target="_blank" rel="noopener">Message us on WhatsApp</a></div></aside>\n</div></main>\n' +
+      '<div class="mini">Prefer to talk now? <a href="tel:+919334128493">Call +91 93341 28493</a><a href="' + c.waUrl + '" target="_blank" rel="noopener">Message us on WhatsApp</a></div></aside>\n</div></main>\n' +
       c.footer + '\n' + c.fab + c.barTalk + '\n<script>' + c.formJs + '</script>\n</body>\n</html>\n';
 
-    var entry = { slug: s.slug, title: s.title, category: s.category || '', service: s.service, date: s.date, updated: s.updated, minutes: minutes,
+    var entry = { slug: s.slug, title: s.title, category: s.category || '', service: s.service, date: s.date, updated: s.updated, minutes: minutes, showOnHome: !!s.showOnHome,
       excerpt: clip(s.summary || firstParagraph(s.bodyHtml), 140), cover: cover ? cover.src : '', coverAlt: cover ? (cover.alt || '') : '' };
     return { html: html, entry: entry, src: s };
   }
@@ -457,14 +457,22 @@
     var ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Kimaya blog', url: c.site + '/blog', description: desc,
       mainEntity: { '@type': 'ItemList', itemListElement: posts.map(function (p, i) { return { '@type': 'ListItem', position: i + 1, url: c.site + '/' + p.slug, name: p.title }; }) } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: c.site + '/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: c.site + '/blog' }] }];
+    var cats = [];
+    posts.forEach(function (p) { if (p.category && cats.indexOf(p.category) < 0) cats.push(p.category); });
+    cats.sort();
+    var chips = cats.length > 1 ? '<div class="chips" id="chips" role="group" aria-label="Filter by category"><button type="button" class="chip on" data-c="">All (' + posts.length + ')</button>' + cats.map(function (k) {
+      var n = posts.filter(function (p) { return p.category === k; }).length;
+      return '<button type="button" class="chip" data-c="' + esc(k) + '">' + esc(k) + ' (' + n + ')</button>';
+    }).join('') + '</div>' : '';
     var cards = posts.map(function (p) {
-      return '<a class="pc" href="/' + p.slug + '">' + (p.cover ? '<img src="' + esc(p.cover) + '" alt="' + esc(p.coverAlt || '') + '" width="1200" height="630" loading="lazy" style="width:100%;height:auto;border-radius:16px">' : '') +
+      return '<a class="pc" data-cat="' + esc(p.category || '') + '" href="/' + p.slug + '">' + (p.cover ? '<img src="' + esc(p.cover) + '" alt="' + esc(p.coverAlt || '') + '" width="1200" height="630" loading="lazy" style="width:100%;height:auto;border-radius:16px">' : '') +
         (p.category ? '<div class="cat">' + esc(p.category) + '</div>' : '') + '<h2>' + esc(p.title) + '</h2><p>' + esc(p.excerpt || '') + '</p><div class="meta">' + p.minutes + ' min read &nbsp;&middot;&nbsp; ' + humanDate(p.date) + '</div></a>';
     }).join('');
-    var empty = '<p style="font-size:19px">Our first articles are on the way. Meanwhile, if something is on your mind, you are welcome to call us on <a href="tel:+918951247561">+91 89512 47561</a>.</p>';
+    var filterJs = cats.length > 1 ? '<script>(function(){var box=document.getElementById("chips");if(!box)return;var cards=[].slice.call(document.querySelectorAll(".cards .pc"));function set(k){[].forEach.call(box.querySelectorAll(".chip"),function(b){b.classList.toggle("on",b.getAttribute("data-c")===k)});cards.forEach(function(c){c.hidden=!!k&&c.getAttribute("data-cat")!==k});try{var u=new URL(location.href);if(k)u.searchParams.set("category",k);else u.searchParams.delete("category");history.replaceState(null,"",u)}catch(e){}}box.addEventListener("click",function(e){var b=e.target.closest(".chip");if(b)set(b.getAttribute("data-c"))});try{var q=new URL(location.href).searchParams.get("category");if(q)set(q)}catch(e){}})();</script>' : '';
+    var empty = '<p style="font-size:19px">Our first articles are on the way. Meanwhile, if something is on your mind, you are welcome to call us on <a href="tel:+919334128493">+91 93341 28493</a>.</p>';
     return head(c, metaBlock(c, { title: 'Mental health articles and resources | Kimaya', desc: desc, path: '/blog' }), ld) + c.headerIndex +
       '\n<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Blog</nav>\n<main><div class="hero" style="background:#E6EBE1"><div class="wrap" style="max-width:1100px"><div class="eyebrow">Read, reflect, breathe</div><h1>Mental health articles and resources</h1><p class="lead">Plain-language reading on therapy, parenting, stress and finding calm. Written to be useful, not to alarm.</p></div></div>\n' +
-      '<div class="wrap" style="max-width:1100px"><section class="s" style="padding-bottom:72px">' + (posts.length ? '<div class="cards">' + cards + '</div>' : empty) +
+      '<div class="wrap" style="max-width:1100px"><section class="s" style="padding-bottom:72px">' + (posts.length ? chips + '<div class="cards">' + cards + '</div>' + filterJs : empty) +
       '<div class="cta"><h2>Not sure where to start?</h2><p>You don\'t need a crisis to begin. Leave your number and a real person will call you back.</p><a class="btn" href="/#waitlist">Request a call back</a></div></section></div></main>\n' +
       c.footer + '\n' + c.fab + c.barHome + '\n</body>\n</html>\n';
   }
